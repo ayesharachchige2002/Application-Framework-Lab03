@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript Promise</h2>
+<p id="demo"></p>
+
+<script>
+function showResult(msg) {
+  document.getElementById("demo").innerHTML = msg;
+}
+
+let myPromise = new Promise(function(resolve, reject) {
+  let marks = 60;
+
+  if (marks >= 0 && marks <= 100) {
+    resolve("Your marks: " + marks);
+  } else {
+    reject("Invalid marks");
+  }
+});
+
+myPromise.then(
+  result => showResult(result),
+  error => showResult(error)
+);
+</script>
+
+</body>
+</html>
